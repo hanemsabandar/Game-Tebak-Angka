@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🔢 TEBAK ANGKA · game sederhana</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #5d8bb7 0%, #3a6191 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 16px;
+            touch-action: manipulation;
+        }
+        .game-container {
+            background: #4a7aa9;
+            padding: 25px 20px 30px;
+            border-radius: 70px 70px 50px 50px;
+            box-shadow: 0 20px 30px #1f405e, inset 3px 3px 15px #9ac4f0, inset -5px -5px 12px #2a5380;
+            border: 4px solid #6192c4;
+            max-width: 550px;
+            width: 100%;
+        }
+        .game-panel {
+            background: #38618b;
+            border-radius: 55px 55px 40px 40px;
+            padding: 25px;
+            box-shadow: inset 0 0 0 3px #7aa9da, inset 0 0 25px #254a70;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #fbebaf;
+            text-shadow: 5px 5px 0 #3f72a5, 7px 7px 0 #204e7a;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #e2f0ff;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            background: #3575aa80;
+            padding: 12px 20px;
+            border-radius: 50px;
+        }
+        .number-box {
+            background: #234f7a;
+            border-radius: 50px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 4px solid #7db1e6;
+            box-shadow: inset 0 0 20px #153a58, 0 12px 0 #153e60;
+        }
+        .question-mark {
+            font-size: 6rem;
+            color: #ffd966;
+            text-shadow: 5px 5px 0 #b87c2e;
+            line-height: 1;
+        }
+        .hint-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff2b5;
+            text-shadow: 2px 2px 0 #9f6f3a;
+            min-height: 4rem;
+        }
+        .input-area {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .guess-input {
+            flex: 2 1 200px;
+            background: #f5f9ff;
+            border: none;
+            padding: 18px 25px;
+            font-size: 2rem;
+            border-radius: 60px 12px 60px 12px;
+            box-shadow: inset 0 0 0 4px #b6d6ff, 0 6px 0 #2f6593;
+            font-weight: 700;
+            color: #023b66;
+            text-align: center;
+            outline: none;
+        }
+        .guess-input::placeholder {
+            color: #6b8fa5;
+            font-size: 1.3rem;
+        }
+        .submit-btn {
+            background: #fac56a;
+            border: none;
+            padding: 18px 35px;
+            font-size: 2rem;
+            font-weight: 800;
+            border-radius: 50px 12px 50px 12px;
+            color: #1e4f66;
+            box-shadow: 0 8px 0 #9e763b, 0 8px 16px black;
+            cursor: pointer;
+            border: 3px solid #ffe49e;
+            transition: 0.07s;
+            flex: 1 0 auto;
+        }
+        .submit-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #7a592b, 0 8px 16px black;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2d6a97;
+            border-radius: 50px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 0 0 3px #79b2e3, 0 6px 0 #124b77;
+        }
+        .attempts-box {
+            background: #fad871;
+            border-radius: 40px;
+            padding: 8px 25px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1d6051;
+        }
+        .range-box {
+            background: #4c8fc7;
+            border-radius: 40px;
+            padding: 8px 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .message-box {
+            background: #1d5f8b;
+            border-radius: 40px;
+            padding: 18px 24px;
+            color: #fcf0b5;
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 20px 0 15px;
+            box-shadow: inset 0 0 0 3px #6aaee6;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reset-btn {
+            background: #b3dff5;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-radius: 50px;
+            color: #033b57;
+            box-shadow: 0 7px 0 #5f8fb0, 0 6px 12px black;
+            cursor: pointer;
+            border: 2px solid #caeaff;
+            width: 100%;
+            transition: 0.07s;
+        }
+        .reset-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #3f6b87, 0 5px 10px black;
+        }
+        .history-panel {
+            background: #1e5279;
+            border-radius: 30px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .history-title {
+            color: #ffde9e;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .history-item {
+            background: #134b70;
+            border-radius: 30px;
+            padding: 8px 18px;
+            color: #e0f0ff;
+            font-size: 1.3rem;
+            border: 1px solid #7fb3e0;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-panel">
+        <h1>🔢 TEBAK ANGKA</h1>
+        <div class="subtitle">🎯 1 - 100 · coba tebak!</div>
+
+        <!-- Kotak tebakan -->
+        <div class="number-box">
+            <div class="question-mark" id="questionMark">❓</div>
+            <div class="hint-text" id="hintText">...</div>
+        </div>
+
+        <!-- Input area -->
+        <div class="input-area">
+            <input type="number" class="guess-input" id="guessInput" placeholder="Angka" min="1" max="100">
+            <button class="submit-btn" id="submitBtn">TEBAK</button>
+        </div>
+
+        <!-- Statistik -->
+        <div class="stats-bar">
+            <div class="attempts-box" id="attemptsDisplay">0</div>
+            <div class="range-box" id="rangeDisplay">1 - 100</div>
+        </div>
+
+        <!-- Pesan -->
+        <div class="message-box" id="messageDisplay">
+            🔍 Masukkan angka 1-100
+        </div>
+
+        <!-- Tombol reset -->
+        <button class="reset-btn" id="resetBtn">🔄 ANGKA BARU</button>
+
+        <!-- Riwayat tebakan -->
+        <div class="history-panel">
+            <div class="history-title">📋 Riwayat tebakan:</div>
+            <div class="history-list" id="historyList">
+                <div class="history-item">-</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== STATE GAME ==========
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let minRange = 1;
+        let maxRange = 100;
+        let gameWon = false;
+        let guessHistory = [];
+
+        // DOM elements
+        const questionMark = document.getElementById('questionMark');
+        const hintText = document.getElementById('hintText');
+        const guessInput = document.getElementById('guessInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const attemptsDisplay = document.getElementById('attemptsDisplay');
+        const rangeDisplay = document.getElementById('rangeDisplay');
+        const messageDisplay = document.getElementById('messageDisplay');
+        const resetBtn = document.getElementById('resetBtn');
+        const historyList = document.getElementById('historyList');
+
+        // ========== FUNGSI ==========
+        function updateDisplay() {
+            attemptsDisplay.innerText = attempts;
+            rangeDisplay.innerText = `${minRange} - ${maxRange}`;
+            
+            // Update hint
+            if (gameWon) {
+                questionMark.innerText = '🎉';
+                hintText.innerText = `${secretNumber}`;
+            } else {
+                questionMark.innerText = '❓';
+                hintText.innerText = '???';
+            }
+
+            // Update riwayat
+            if (guessHistory.length === 0) {
+                historyList.innerHTML = '<div class="history-item">-</div>';
+            } else {
+                historyList.innerHTML = '';
+                // Tampilkan 8 tebakan terakhir
+                const recentHistory = guessHistory.slice(-8);
+                recentHistory.forEach(guess => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    item.innerText = guess;
+                    historyList.appendChild(item);
+                });
+            }
+        }
+
+        function checkGuess() {
+            if (gameWon) {
+                messageDisplay.innerText = '🎉 Kamu sudah menang! Tekan "ANGKA BARU" untuk main lagi.';
+                return;
+            }
+
+            const guess = parseInt(guessInput.value);
+            
+            // Validasi input
+            if (isNaN(guess)) {
+                messageDisplay.innerText = '⚠️ Masukkan angka yang valid!';
+                guessInput.value = '';
+                return;
+            }
+
+            if (guess < 1 || guess > 100) {
+                messageDisplay.innerText = '⚠️ Angka harus antara 1 - 100';
+                guessInput.value = '';
+                return;
+            }
+
+            // Tambah attempts
+            attempts++;
+            guessHistory.push(guess);
+
+            // Cek tebakan
+            if (guess === secretNumber) {
+                gameWon = true;
+                messageDisplay.innerText = `🎉 SELAMAT! Kamu menang dalam ${attempts} tebakan!`;
+                updateDisplay();
+                guessInput.value = '';
+                return;
+            }
+
+            // Update range
+            if (guess < secretNumber) {
+                minRange = Math.max(minRange, guess + 1);
+                messageDisplay.innerText = `📈 Terlalu kecil! Coba angka yang lebih besar.`;
+            } else {
+                maxRange = Math.min(maxRange, guess - 1);
+                messageDisplay.innerText = `📉 Terlalu besar! Coba angka yang lebih kecil.`;
+            }
+
+            // Update tampilan
+            updateDisplay();
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        function resetGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            minRange = 1;
+            maxRange = 100;
+            gameWon = false;
+            guessHistory = [];
+            
+            updateDisplay();
+            messageDisplay.innerText = '🔍 Angka baru! Coba tebak 1-100';
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        // ========== EVENT LISTENERS ==========
+        submitBtn.addEventListener('click', checkGuess);
+        
+        guessInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkGuess();
+            }
+        });
+
+        resetBtn.addEventListener('click', resetGame);
+
+        // Initial display
+        updateDisplay();
+        messageDisplay.innerText = '🔍 Masukkan angka 1-100';
+        guessInput.focus();
+    })();
+</script>
+</body>
+</html>
